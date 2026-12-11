@@ -160,14 +160,6 @@ public class WolfBugs {
         WolfBugs.cosmeticsDisabled = event.getServer().getGameRules().getBoolean(WolfBugs.RULE_DISABLE_COSMETICS);
     }
 
-    @SubscribeEvent
-    public void onClientLoggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        if (event.getPlayer() != null && event.getPlayer().level.isClientSide()) {
-            WolfBugs.capesDisabled = false;
-            WolfBugs.cosmeticsDisabled = false;
-        }
-    }
-
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
     @Mod.EventBusSubscriber(modid = MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents {
@@ -177,6 +169,14 @@ public class WolfBugs {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
             // Some client setup code
+        }
+
+        @SubscribeEvent
+        public void onClientLoggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
+            if (event.getPlayer() != null && event.getPlayer().level.isClientSide()) {
+                WolfBugs.capesDisabled = false;
+                WolfBugs.cosmeticsDisabled = false;
+            }
         }
 
         @OnlyIn(Dist.CLIENT)
